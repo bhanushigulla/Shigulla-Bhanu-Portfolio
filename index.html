@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhanu Shigulla — Junior Python Developer &amp; Data Science Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Bhanu Shigulla — Junior Python Developer at Brilliant Technologies (Mar 2026 – Aug 2026 Intern, Sep 2026 – Present Full-Time), building ERPNext (Frappe) CRM &amp; HRMS systems and Data Science solutions."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Interactive Cursor (Desktop Pointer Devices) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Ambient Background -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <a href="#top" class="brand" aria-label="Bhanu Shigulla Home">
+        <span class="brand-mark">BS</span>
+        <span class="brand-name">Bhanu Shigulla</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-sm btn-primary nav-cta">Contact Me</a>
+
+        <button
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#experience" class="mobile-link">Experience</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#education" class="mobile-link">Education</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="hero-content reveal">
+        <div class="status-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Junior Python Developer (Full-Time) &bull; Brilliant Technologies</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          Building scalable <span class="gradient-text">Python, ERPNext &amp; Data</span> systems.
+        </h1>
+
+        <p class="hero-subtitle">
+          I’m <strong>Bhanu Shigulla</strong>, a Computer Science (Data Science) graduate and full-time <strong>Junior Python Developer</strong> at <strong>Brilliant Technologies, Hyderabad</strong>. Following a 6-month internship (Mar–Aug 2026), I now engineer production <strong>ERPNext (Frappe) CRM &amp; HRMS</strong> modules, workflow automations, and data-driven backend solutions.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            <span>Explore Work</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a
+            href="https://wa.me/919347651374?text=Hi%20Bhanu%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            <span>WhatsApp</span>
+          </a>
+          <a href="tel:+919347651374" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Call</span>
+          </a>
+        </div>
+
+        <div class="hero-socials" aria-label="Verified Social and Portfolio Links">
+          <a href="https://www.linkedin.com/in/shigulla-bhanu-9b505432b/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/55bhanu" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://55bhanu.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Live GitHub Pages Portfolio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>GitHub.io</span>
+          </a>
+          <a href="mailto:shigullabhanu18@gmail.com" class="social-pill" aria-label="Send Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Profile Code Card -->
+      <aside class="hero-card glass-card spotlight-card reveal" aria-label="Developer profile summary card">
+        <div class="terminal-bar">
+          <div class="terminal-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="terminal-label">bhanu_shigulla.py</span>
+          <span class="live-clock" id="liveClock">--:-- IST</span>
+        </div>
+
+        <pre class="code-snippet"><code><span class="c-var">engineer</span> = {
+  <span class="c-str">"name"</span>: <span class="c-str">"Bhanu Shigulla"</span>,
+  <span class="c-str">"role"</span>: <span class="c-str">"Junior Python Developer"</span>,
+  <span class="c-str">"full_time"</span>: <span class="c-str">"Sep 2026 – Present"</span>,
+  <span class="c-str">"internship"</span>: <span class="c-str">"Mar 2026 – Aug 2026 (6 Mo)"</span>,
+  <span class="c-str">"company"</span>: <span class="c-str">"Brilliant Technologies"</span>,
+  <span class="c-str">"erp_domains"</span>: [<span class="c-str">"CRM"</span>, <span class="c-str">"HRMS"</span>],
+  <span class="c-str">"stack"</span>: [<span class="c-str">"Python"</span>, <span class="c-str">"Frappe"</span>, <span class="c-str">"Django"</span>, <span class="c-str">"MySQL"</span>]
+}</code></pre>
+
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <span class="metric-value">Sep 2026+</span>
+            <span class="metric-label">Full-Time Role</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value">6 Months</span>
+            <span class="metric-label">Mar–Aug 2026 Intern</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-value">CRM &amp; HRMS</span>
+            <span class="metric-label">ERPNext / Frappe</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About Bento Grid -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">01 / EXECUTIVE SUMMARY</span>
+        <h2 class="section-title" id="about-heading">Delivering reliable enterprise workflows &amp; data-driven backends.</h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="glass-card spotlight-card bento-large reveal">
+          <h3>Professional Profile</h3>
+          <p>
+            Computer Science graduate specializing in Data Science (<strong>B.Tech 2025</strong>) with practical expertise in <strong>Python, Django, MySQL, and Data Analysis</strong>. After completing a 6-month internship (Mar 2026 – Aug 2026) at <strong>Brilliant Technologies, Hyderabad</strong>, I transitioned into a full-time <strong>Junior Python Developer</strong> role (Sep 2026 – Present) focused on <strong>ERPNext (Frappe)</strong>.
+          </p>
+          <p>
+            I design and customize end-to-end <strong>CRM and HRMS</strong> modules, automate operational workflows, and build clean, maintainable backend logic grounded in SDLC, MVC, and Agile practices.
+          </p>
+          <div class="meta-pills">
+            <span class="meta-pill">Hyderabad, India</span>
+            <span class="meta-pill">Languages: English, Telugu</span>
+            <span class="meta-pill">SDLC &amp; Agile</span>
+          </div>
+        </article>
+
+        <article class="glass-card spotlight-card bento-small reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3>ERPNext CRM &amp; HRMS</h3>
+          <p>Customizing Lead/Deal pipelines, Employee, Leave, Attendance, and Payroll modules with automated Frappe workflows.</p>
+        </article>
+
+        <article class="glass-card spotlight-card bento-small reveal">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <h3>Data Science &amp; ML</h3>
+          <p>Extracting actionable insights with Pandas, NumPy, Matplotlib, and SQL, and building Logistic Regression risk models.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="section" id="skills" aria-labelledby="skills-heading">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">02 / TECHNICAL CAPABILITIES</span>
+        <h2 class="section-title" id="skills-heading">Core stack, platforms &amp; engineering strengths.</h2>
+      </div>
+
+      <div class="skills-grid">
+        <article class="glass-card spotlight-card skill-card reveal">
+          <div class="skill-card-head">
+            <span class="skill-tag">Languages &amp; Web</span>
+            <span class="skill-count">05</span>
+          </div>
+          <h3>Backend &amp; Web Engineering</h3>
+          <ul class="chip-list">
+            <li class="chip">Python</li>
+            <li class="chip">JavaScript</li>
+            <li class="chip">Django</li>
+            <li class="chip">HTML5</li>
+            <li class="chip">CSS3</li>
+          </ul>
+        </article>
+
+        <article class="glass-card spotlight-card skill-card reveal">
+          <div class="skill-card-head">
+            <span class="skill-tag">Data &amp; Database</span>
+            <span class="skill-count">06</span>
+          </div>
+          <h3>Analytics &amp; Storage</h3>
+          <ul class="chip-list">
+            <li class="chip">MySQL</li>
+            <li class="chip">SQL</li>
+            <li class="chip">Pandas</li>
+            <li class="chip">NumPy</li>
+            <li class="chip">Matplotlib</li>
+            <li class="chip">MS Excel</li>
+          </ul>
+        </article>
+
+        <article class="glass-card spotlight-card skill-card reveal">
+          <div class="skill-card-head">
+            <span class="skill-tag">ERP &amp; Practices</span>
+            <span class="skill-count">08</span>
+          </div>
+          <h3>Platforms &amp; Architecture</h3>
+          <ul class="chip-list">
+            <li class="chip">ERPNext (CRM &amp; HRMS)</li>
+            <li class="chip">Frappe Framework</li>
+            <li class="chip">Git &amp; GitHub</li>
+            <li class="chip">Jupyter</li>
+            <li class="chip">OOPS &amp; MVC</li>
+            <li class="chip">DBMS</li>
+            <li class="chip">SDLC &amp; Agile</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="soft-skills-bar glass-card spotlight-card reveal">
+        <span class="soft-skills-label">Professional Strengths:</span>
+        <div class="chip-list">
+          <span class="chip">Problem Solving</span>
+          <span class="chip">Team Leadership</span>
+          <span class="chip">Logical Thinking</span>
+          <span class="chip">Communication</span>
+          <span class="chip">Time Management</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section (Both Full-Time & 6-Month Internship) -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">03 / EXPERIENCE</span>
+        <h2 class="section-title" id="experience-heading">Career Progression at Brilliant Technologies.</h2>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item glass-card spotlight-card reveal">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-meta">
+            <span class="timeline-date">Sep 2026 — Present</span>
+            <span class="timeline-role-badge badge-active">Full-Time</span>
+          </div>
+          <h3>Junior Python Developer</h3>
+          <p class="timeline-org">Brilliant Technologies &bull; Hyderabad, India</p>
+          <ul class="timeline-bullets">
+            <li>Transitioned to a full-time <strong>Junior Python Developer</strong> role after completing a 6-month internship at Brilliant Technologies.</li>
+            <li>Designing, customizing, and maintaining production <strong>CRM &amp; HRMS</strong> modules in ERPNext tailored to business workflows.</li>
+            <li>Implementing server-side Python logic, client-side JavaScript customizations, automated approvals, and MySQL queries in Frappe.</li>
+            <li>Partnering in Agile delivery cycles for feature enhancements, debugging, and production reliability.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item glass-card spotlight-card reveal">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-meta">
+            <span class="timeline-date">Mar 2026 — Aug 2026 (6 Months)</span>
+            <span class="timeline-role-badge">Internship</span>
+          </div>
+          <h3>Junior Python Developer Intern</h3>
+          <p class="timeline-org">Brilliant Technologies &bull; Hyderabad, India</p>
+          <ul class="timeline-bullets">
+            <li>Developed and customized ERPNext HRMS modules covering Employee, Leave, Attendance, and Payroll operations.</li>
+            <li>Automated internal workflows using the Frappe framework to reduce manual coordination.</li>
+            <li>Built backend functionalities using Python, JavaScript, and MySQL while participating in Agile debugging and testing.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-header-row reveal">
+        <div class="section-header">
+          <span class="section-eyebrow">04 / PROJECTS</span>
+          <h2 class="section-title" id="projects-heading">Selected Engineering &amp; Data Work.</h2>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="backend" role="tab" aria-selected="false">ERP &amp; Backend</button>
+          <button class="filter-btn" data-filter="data" role="tab" aria-selected="false">Data &amp; ML</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Project 1 -->
+        <article class="glass-card spotlight-card project-card reveal" data-category="backend">
+          <div class="project-preview preview-aurora">
+            <div class="mockup-window">
+              <div class="mockup-bar"><span></span><span></span><span></span></div>
+              <div class="mockup-body mockup-grid-ui">
+                <div class="mini-card"></div>
+                <div class="mini-card"></div>
+                <div class="mini-card"></div>
+                <div class="mini-card"></div>
+              </div>
+            </div>
+            <span class="project-badge">ERPNext / Frappe</span>
+          </div>
+
+          <div class="project-content">
+            <h3>Enterprise CRM &amp; HRMS Suite</h3>
+            <p>
+              Implemented and customized ERPNext CRM pipelines and HRMS modules (Employee, Leave, Attendance, Payroll) with automated Frappe workflows.
+            </p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Frappe</span>
+              <span>ERPNext</span>
+              <span>MySQL</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="hrms">
+                View Details
+              </button>
+              <span class="scope-note">Enterprise Implementation</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="glass-card spotlight-card project-card reveal" data-category="data">
+          <div class="project-preview preview-emerald">
+            <div class="mockup-window">
+              <div class="mockup-bar"><span></span><span></span><span></span></div>
+              <div class="mockup-body">
+                <div class="mockup-chart">
+                  <span style="height: 45%"></span>
+                  <span style="height: 78%"></span>
+                  <span style="height: 58%"></span>
+                  <span style="height: 90%"></span>
+                  <span style="height: 72%"></span>
+                </div>
+                <div class="mockup-lines">
+                  <span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <span class="project-badge">Machine Learning</span>
+          </div>
+
+          <div class="project-content">
+            <h3>Customer Loan Prediction Analysis</h3>
+            <p>
+              Led a 3-member team for 4 months building a Logistic Regression model to evaluate predictive credit risk and guide loan approval decisions.
+            </p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Logistic Regression</span>
+              <span>Pandas</span>
+              <span>Team Lead</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="loan">
+                View Details
+              </button>
+              <span class="scope-note">ML Case Study</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="glass-card spotlight-card project-card reveal" data-category="backend">
+          <div class="project-preview preview-amber">
+            <div class="mockup-window">
+              <div class="mockup-bar"><span></span><span></span><span></span></div>
+              <div class="mockup-body mockup-rows">
+                <div class="mockup-row"></div>
+                <div class="mockup-row"></div>
+                <div class="mockup-row short"></div>
+              </div>
+            </div>
+            <span class="project-badge">Python &amp; MySQL</span>
+          </div>
+
+          <div class="project-content">
+            <h3>Student Management System</h3>
+            <p>
+              Built a modular CRUD application with Python and MySQL to manage student profiles, enrollments, and relational record updates.
+            </p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>MySQL</span>
+              <span>SQL</span>
+              <span>CRUD</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="student">
+                View Details
+              </button>
+              <span class="scope-note">Backend App</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="glass-card spotlight-card project-card reveal" data-category="data">
+          <div class="project-preview preview-indigo">
+            <div class="mockup-window">
+              <div class="mockup-bar"><span></span><span></span><span></span></div>
+              <div class="mockup-body">
+                <div class="mockup-chart">
+                  <span style="height: 62%"></span>
+                  <span style="height: 40%"></span>
+                  <span style="height: 85%"></span>
+                  <span style="height: 64%"></span>
+                  <span style="height: 94%"></span>
+                </div>
+                <div class="mockup-lines">
+                  <span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <span class="project-badge">Data Analytics</span>
+          </div>
+
+          <div class="project-content">
+            <h3>Exploratory Data Analysis (EDA)</h3>
+            <p>
+              Processed and visualized multi-column datasets in Jupyter using Pandas, NumPy, and Matplotlib to surface trends and data quality insights.
+            </p>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Matplotlib</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="eda">
+                View Details
+              </button>
+              <span class="scope-note">Data Analysis</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section class="section" id="education" aria-labelledby="education-heading">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">05 / EDUCATION &amp; CERTIFICATIONS</span>
+        <h2 class="section-title" id="education-heading">Academic Foundation &amp; Verified Credentials.</h2>
+      </div>
+
+      <div class="edu-cert-grid">
+        <div class="timeline">
+          <article class="timeline-item glass-card spotlight-card reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">2021 — 2025</span>
+              <span class="timeline-role-badge">CGPA: 7.2</span>
+            </div>
+            <h3>B.Tech — CSE (Data Science)</h3>
+            <p class="timeline-org">St. Mary’s Engineering College &bull; Hyderabad</p>
+          </article>
+
+          <article class="timeline-item glass-card spotlight-card reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">2019 — 2021</span>
+              <span class="timeline-role-badge">GPA: 8.56</span>
+            </div>
+            <h3>Intermediate (MPC)</h3>
+            <p class="timeline-org">Geethanjali Junior College &bull; Gajwel</p>
+          </article>
+
+          <article class="timeline-item glass-card spotlight-card reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-meta">
+              <span class="timeline-date">2019</span>
+              <span class="timeline-role-badge">GPA: 9.5</span>
+            </div>
+            <h3>SSC (Secondary School)</h3>
+            <p class="timeline-org">ZPHS Ahmadipur</p>
+          </article>
+        </div>
+
+        <div class="certs-stack">
+          <article class="glass-card spotlight-card cert-card reveal">
+            <span class="cert-issuer">LetsUpgrade</span>
+            <h3>Python Bootcamp</h3>
+            <p>Hands-on certification in Python programming, core syntax, and problem solving.</p>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <span class="cert-issuer">LetsUpgrade</span>
+            <h3>MySQL Bootcamp</h3>
+            <p>Relational schema design, SQL querying, joins, and database operations in MySQL.</p>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <span class="cert-issuer">HP Life</span>
+            <h3>Data Analytics</h3>
+            <p>Practical training in interpreting business data and structuring analytical insights.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="contact-wrapper glass-card spotlight-card reveal">
+        <div class="contact-info">
+          <span class="section-eyebrow">06 / CONTACT</span>
+          <h2 class="section-title" id="contact-heading">Let’s connect directly.</h2>
+          <p>
+            Available for Python Developer, ERPNext (Frappe), and Data Science opportunities. Reach out instantly via Call, WhatsApp, or Email—or use the form.
+          </p>
+
+          <!-- Direct Working Action Buttons -->
+          <div class="contact-channels">
+            <a href="tel:+919347651374" class="channel-card" aria-label="Call +91 9347651374">
+              <span class="channel-icon channel-call">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <span class="channel-text">
+                <strong>Call Directly</strong>
+                <span>+91 9347651374</span>
+              </span>
+            </a>
+
+            <a
+              href="https://wa.me/919347651374?text=Hi%20Bhanu%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-card"
+              aria-label="Chat on WhatsApp"
+            >
+              <span class="channel-icon channel-wa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </span>
+              <span class="channel-text">
+                <strong>WhatsApp</strong>
+                <span>Chat on +91 9347651374</span>
+              </span>
+            </a>
+
+            <a href="mailto:shigullabhanu18@gmail.com" class="channel-card" aria-label="Email shigullabhanu18@gmail.com">
+              <span class="channel-icon channel-mail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <span class="channel-text">
+                <strong>Email</strong>
+                <span>shigullabhanu18@gmail.com</span>
+              </span>
+            </a>
+          </div>
+
+          <div class="copy-bar">
+            <button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="shigullabhanu18@gmail.com" data-label="Email">
+              Copy Email
+            </button>
+            <button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="+91 9347651374" data-label="Phone">
+              Copy Phone
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Form with Channel Selection & Animated Confirmation -->
+        <div class="contact-form-shell">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="nameInput">Your Name</label>
+              <input type="text" id="nameInput" name="name" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="emailInput">Your Email or Phone</label>
+              <input type="text" id="emailInput" name="contact" placeholder="you@company.com or +91..." required />
+            </div>
+
+            <div class="form-group">
+              <label for="messageInput">Message</label>
+              <textarea id="messageInput" name="message" rows="4" placeholder="Share role details or project requirements..." required></textarea>
+            </div>
+
+            <div class="send-via-row" role="group" aria-label="Choose delivery method">
+              <button type="button" class="via-pill active" data-via="whatsapp" aria-pressed="true">
+                Via WhatsApp
+              </button>
+              <button type="button" class="via-pill" data-via="email" aria-pressed="false">
+                Via Email App
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full submit-btn" id="submitBtn">
+              <span class="submit-text">Send via WhatsApp</span>
+              <svg class="submit-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Animated Send Success State -->
+          <div class="send-success-overlay" id="sendSuccess" hidden aria-live="polite">
+            <div class="success-ring">
+              <span class="success-pulse" aria-hidden="true"></span>
+              <span class="spark s1" aria-hidden="true"></span>
+              <span class="spark s2" aria-hidden="true"></span>
+              <span class="spark s3" aria-hidden="true"></span>
+              <span class="spark s4" aria-hidden="true"></span>
+              <span class="spark s5" aria-hidden="true"></span>
+              <span class="spark s6" aria-hidden="true"></span>
+              <svg class="checkmark-svg" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none"></circle>
+                <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"></path>
+              </svg>
+            </div>
+            <h3 id="successTitle">Message Dispatched!</h3>
+            <p id="successDesc">Opening WhatsApp with your message pre-filled.</p>
+            <div class="success-actions">
+              <a href="https://wa.me/919347651374" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" id="successLaunchLink">
+                Open Link
+              </a>
+              <button type="button" class="btn btn-sm btn-secondary" id="resetFormBtn">Send Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer container">
+    <p>&copy; <span id="currentYear">2026</span> Bhanu Shigulla &bull; Hyderabad, India</p>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/shigulla-bhanu-9b505432b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/55bhanu" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://55bhanu.github.io/portfolio/" target="_blank" rel="noopener noreferrer">GitHub.io</a>
+      <a href="https://wa.me/919347651374" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="mailto:shigullabhanu18@gmail.com">Email</a>
+      <a href="#top" class="back-to-top">Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog glass-card">
+      <button type="button" class="icon-btn modal-close" id="modalCloseBtn" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="section-eyebrow" id="modalCategory">PROJECT DETAILS</span>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-highlights">
+        <h4>Key Deliverables &amp; Highlights</h4>
+        <ul id="modalImpactList"></ul>
+      </div>
+
+      <div class="modal-footer">
+        <div class="project-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

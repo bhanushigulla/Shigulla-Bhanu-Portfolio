@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-palette="cobalt-lime">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bhanu Shigulla — Junior Python Developer &amp; Data Science Portfolio</title>
+  <title>Bhanu Shigulla — Junior Python Developer | ERPNext &amp; Data Science</title>
   <meta
     name="description"
-    content="Portfolio of Bhanu Shigulla — Junior Python Developer at Brilliant Technologies (Mar 2026 – Aug 2026 Intern, Sep 2026 – Present Full-Time), building ERPNext (Frappe) CRM &amp; HRMS systems and Data Science solutions."
+    content="Detailed portfolio of Bhanu Shigulla — Junior Python Developer at Brilliant Technologies, Hyderabad. Specializing in ERPNext (Frappe) CRM &amp; HRMS systems, Python, Django, MySQL, and Data Science."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,55 +14,150 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
-  <!-- Custom Interactive Cursor (Desktop Pointer Devices) -->
+  <!-- Custom Precision Cursor (Desktop Fine Pointers Only) -->
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- Ambient Background -->
-  <div class="bg-ambient" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="grid-overlay"></div>
+  <!-- Palette-Matched 3D Animated Background + Readability Scrim -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-image-layer" id="bgImageLayer"></div>
+    <canvas class="bg-canvas-3d" id="bg3dCanvas"></canvas>
+    <div class="bg-palette-tint"></div>
+    <div class="bg-scrim"></div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Top Navigation -->
   <header class="site-header" id="top">
-    <nav class="nav-pill" aria-label="Primary Navigation">
-      <a href="#top" class="brand" aria-label="Bhanu Shigulla Home">
-        <span class="brand-mark">BS</span>
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Bhanu Shigulla home">
+        <span class="brand-mark" aria-hidden="true">BS</span>
         <span class="brand-name">Bhanu Shigulla</span>
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
 
       <div class="nav-actions">
+        <!-- Single Color Picker Button (Opens Color Palette Studio) -->
+        <div class="color-studio-wrap" id="colorStudioWrap">
+          <button
+            type="button"
+            class="color-trigger-btn"
+            id="colorMenuBtn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="colorPopover"
+          >
+            <span class="trigger-swatch" aria-hidden="true"></span>
+            <span>Colors</span>
+            <svg class="trigger-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <!-- Expandable Color Studio Popover -->
+          <div class="color-popover" id="colorPopover" role="dialog" aria-label="Choose portfolio color theme" hidden>
+            <div class="popover-head">
+              <span>Color Studio</span>
+              <span class="mono-meta" id="activePaletteName">Cobalt &amp; Lime</span>
+            </div>
+
+            <div class="palette-grid">
+              <button type="button" class="palette-option active" data-palette="cobalt-lime" aria-pressed="true">
+                <span class="opt-swatches">
+                  <i style="background:#030407"></i><i style="background:#1558C9"></i><i style="background:#D4FF24"></i>
+                </span>
+                <span class="opt-name">Cobalt &amp; Lime</span>
+              </button>
+
+              <button type="button" class="palette-option" data-palette="electric-cobalt" aria-pressed="false">
+                <span class="opt-swatches">
+                  <i style="background:#030407"></i><i style="background:#1558C9"></i><i style="background:#60A5FA"></i>
+                </span>
+                <span class="opt-name">Electric Cobalt</span>
+              </button>
+
+              <button type="button" class="palette-option" data-palette="acid-lime" aria-pressed="false">
+                <span class="opt-swatches">
+                  <i style="background:#030407"></i><i style="background:#3F6212"></i><i style="background:#D4FF24"></i>
+                </span>
+                <span class="opt-name">Acid Lime</span>
+              </button>
+
+              <button type="button" class="palette-option" data-palette="crimson-obsidian" aria-pressed="false">
+                <span class="opt-swatches">
+                  <i style="background:#030407"></i><i style="background:#DC2626"></i><i style="background:#FCA5A5"></i>
+                </span>
+                <span class="opt-name">Crimson Noir</span>
+              </button>
+
+              <button type="button" class="palette-option" data-palette="emerald-carbon" aria-pressed="false">
+                <span class="opt-swatches">
+                  <i style="background:#030407"></i><i style="background:#059669"></i><i style="background:#34D399"></i>
+                </span>
+                <span class="opt-name">Emerald Matrix</span>
+              </button>
+
+              <button type="button" class="palette-option" data-palette="royal-lime" aria-pressed="false">
+                <span class="opt-swatches">
+                  <i style="background:#030407"></i><i style="background:#4F46E5"></i><i style="background:#D4FF24"></i>
+                </span>
+                <span class="opt-name">Royal Indigo</span>
+              </button>
+
+              <button type="button" class="palette-option" data-palette="cyber-cyan" aria-pressed="false">
+                <span class="opt-swatches">
+                  <i style="background:#030407"></i><i style="background:#0284C7"></i><i style="background:#22D3EE"></i>
+                </span>
+                <span class="opt-name">Cyber Cyan</span>
+              </button>
+
+              <button type="button" class="palette-option" data-palette="amber-titanium" aria-pressed="false">
+                <span class="opt-swatches">
+                  <i style="background:#030407"></i><i style="background:#D97706"></i><i style="background:#FDE047"></i>
+                </span>
+                <span class="opt-name">Amber Gold</span>
+              </button>
+            </div>
+
+            <div class="custom-color-row">
+              <label for="customHighlightPicker">Custom highlight</label>
+              <div class="custom-picker-controls">
+                <input type="color" id="customHighlightPicker" value="#d4ff24" aria-label="Pick custom highlight color" />
+                <span class="mono-meta" id="customHexLabel">#D4FF24</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play / Pause Auto-Tour Button right next to Colors -->
         <button
-          class="icon-btn"
-          id="themeToggle"
           type="button"
-          aria-label="Toggle color theme"
-          title="Toggle color theme"
+          class="icon-btn story-toggle-btn"
+          id="storyPlayBtn"
+          title="Play or pause automatic 3D section tour"
+          aria-label="Play or pause automatic 3D section tour"
+          aria-pressed="false"
         >
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
           </svg>
         </button>
 
-        <a href="#contact" class="btn btn-sm btn-primary nav-cta">Contact Me</a>
+        <a href="#contact" class="btn btn-sm btn-accent nav-cta">Contact</a>
 
         <button
           class="icon-btn mobile-menu-btn"
@@ -72,89 +167,85 @@
           aria-expanded="false"
           aria-controls="mobileDrawer"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="7" x2="20" y2="7"></line>
             <line x1="4" y1="12" x2="20" y2="12"></line>
             <line x1="4" y1="17" x2="20" y2="17"></line>
           </svg>
         </button>
       </div>
-    </nav>
+    </div>
 
-    <!-- Mobile Drawer -->
+    <!-- Mobile Navigation Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
       <a href="#about" class="mobile-link">About</a>
-      <a href="#skills" class="mobile-link">Skills</a>
       <a href="#experience" class="mobile-link">Experience</a>
       <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#skills" class="mobile-link">Skills</a>
       <a href="#education" class="mobile-link">Education</a>
       <a href="#contact" class="mobile-link">Contact</a>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero Section -->
-    <section class="hero section" aria-labelledby="hero-title">
-      <div class="hero-content reveal">
-        <div class="status-badge">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Junior Python Developer (Full-Time) &bull; Brilliant Technologies</span>
+    <!-- Chapter 01: Hero Section with Framed Portrait -->
+    <section class="hero section scene-section" id="hero" aria-labelledby="hero-title">
+      <div class="hero-content reveal-3d visible">
+        <div class="status-line">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Junior Python Developer &middot; Brilliant Technologies, Hyderabad</span>
         </div>
 
         <h1 class="hero-title" id="hero-title">
-          Building scalable <span class="gradient-text">Python, ERPNext &amp; Data</span> systems.
+          Building <span class="hl-highlight">ERPNext systems</span>, <span class="hl-accent">Python backends</span> &amp; data solutions.
         </h1>
 
         <p class="hero-subtitle">
-          I’m <strong>Bhanu Shigulla</strong>, a Computer Science (Data Science) graduate and full-time <strong>Junior Python Developer</strong> at <strong>Brilliant Technologies, Hyderabad</strong>. Following a 6-month internship (Mar–Aug 2026), I now engineer production <strong>ERPNext (Frappe) CRM &amp; HRMS</strong> modules, workflow automations, and data-driven backend solutions.
+          I am <strong>Bhanu Shigulla</strong>, a Computer Science (Data Science) graduate working full-time as a <strong>Junior Python Developer</strong> at <strong>Brilliant Technologies, Hyderabad</strong> (Sep 2026 &ndash; Present) following a 6-month internship (Mar 2026 &ndash; Aug 2026). I engineer production <strong>ERPNext (Frappe) CRM &amp; HRMS</strong> systems, backend workflows, and analytical ML models.
         </p>
 
         <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">
-            <span>Explore Work</span>
+          <a href="#contact" class="btn btn-highlight">
+            <span>Get in touch</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14M12 5l7 7-7 7"></path>
             </svg>
           </a>
+          <a href="#projects" class="btn btn-secondary">Explore work</a>
           <a
             href="https://wa.me/919347651374?text=Hi%20Bhanu%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect."
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-secondary"
+            class="btn btn-ghost"
           >
-            <span>WhatsApp</span>
+            WhatsApp
           </a>
-          <a href="tel:+919347651374" class="btn btn-ghost">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-            </svg>
-            <span>Call</span>
-          </a>
+          <a href="tel:+919347651374" class="btn btn-ghost">Call</a>
         </div>
 
-        <div class="hero-socials" aria-label="Verified Social and Portfolio Links">
-          <a href="https://www.linkedin.com/in/shigulla-bhanu-9b505432b/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn Profile">
+        <div class="social-row" aria-label="Verified profile links">
+          <a href="https://www.linkedin.com/in/shigulla-bhanu-9b505432b/" target="_blank" rel="noopener noreferrer" class="social-link">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
             </svg>
             <span>LinkedIn</span>
           </a>
-          <a href="https://github.com/55bhanu" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub Profile">
+          <a href="https://github.com/bhanushigulla" target="_blank" rel="noopener noreferrer" class="social-link">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
             </svg>
             <span>GitHub</span>
           </a>
-          <a href="https://55bhanu.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Live GitHub Pages Portfolio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <a href="https://bhanushigulla.github.io/Shigulla-Bhanu-Portfolio/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="2" y1="12" x2="22" y2="12"></line>
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
-            <span>GitHub.io</span>
+            <span>Portfolio</span>
           </a>
-          <a href="mailto:shigullabhanu18@gmail.com" class="social-pill" aria-label="Send Email">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <a href="mailto:shigullabhanu18@gmail.com" class="social-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
               <polyline points="22,6 12,13 2,6"></polyline>
             </svg>
@@ -163,207 +254,199 @@
         </div>
       </div>
 
-      <!-- Hero Profile Code Card -->
-      <aside class="hero-card glass-card spotlight-card reveal" aria-label="Developer profile summary card">
-        <div class="terminal-bar">
-          <div class="terminal-dots" aria-hidden="true">
-            <span></span><span></span><span></span>
+      <!-- Framed 3D Studio Portrait Card Using Uploaded Photo -->
+      <aside class="hero-stage reveal-3d visible" aria-label="Framed portrait and quick profile summary">
+        <div class="portrait-card-3d tilt-3d" data-tilt>
+          <div class="portrait-card-top depth-1">
+            <span class="mono-meta">Hyderabad, India</span>
+            <span class="mono-meta tabular live-clock-text" id="liveClock">--:-- IST</span>
           </div>
-          <span class="terminal-label">bhanu_shigulla.py</span>
-          <span class="live-clock" id="liveClock">--:-- IST</span>
-        </div>
 
-        <pre class="code-snippet"><code><span class="c-var">engineer</span> = {
-  <span class="c-str">"name"</span>: <span class="c-str">"Bhanu Shigulla"</span>,
-  <span class="c-str">"role"</span>: <span class="c-str">"Junior Python Developer"</span>,
-  <span class="c-str">"full_time"</span>: <span class="c-str">"Sep 2026 – Present"</span>,
-  <span class="c-str">"internship"</span>: <span class="c-str">"Mar 2026 – Aug 2026 (6 Mo)"</span>,
-  <span class="c-str">"company"</span>: <span class="c-str">"Brilliant Technologies"</span>,
-  <span class="c-str">"erp_domains"</span>: [<span class="c-str">"CRM"</span>, <span class="c-str">"HRMS"</span>],
-  <span class="c-str">"stack"</span>: [<span class="c-str">"Python"</span>, <span class="c-str">"Frappe"</span>, <span class="c-str">"Django"</span>, <span class="c-str">"MySQL"</span>]
-}</code></pre>
+          <div class="portrait-frame depth-2">
+            <img
+              src="assets/bhanu-portrait.jpg?v=3"
+              alt="Bhanu Shigulla — Junior Python Developer"
+              class="portrait-img"
+              width="819"
+              height="1024"
+            />
+            <div class="portrait-bottom-gradient" aria-hidden="true"></div>
+            <div class="portrait-caption">
+              <span class="caption-name">Bhanu Shigulla</span>
+              <span class="caption-role">Junior Python Developer &middot; Brilliant Technologies</span>
+            </div>
+          </div>
 
-        <div class="hero-metrics">
-          <div class="metric-box">
-            <span class="metric-value">Sep 2026+</span>
-            <span class="metric-label">Full-Time Role</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-value">6 Months</span>
-            <span class="metric-label">Mar–Aug 2026 Intern</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-value">CRM &amp; HRMS</span>
-            <span class="metric-label">ERPNext / Frappe</span>
+          <div class="portrait-stats depth-3">
+            <div class="stat-pill">
+              <span class="stat-k">Full-Time</span>
+              <span class="stat-v tabular">Sep 2026 &ndash; Now</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">Internship</span>
+              <span class="stat-v tabular">Mar &ndash; Aug 2026</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-k">ERPNext</span>
+              <span class="stat-v">CRM &amp; HRMS</span>
+            </div>
           </div>
         </div>
       </aside>
     </section>
 
-    <!-- About Bento Grid -->
-    <section class="section" id="about" aria-labelledby="about-heading">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">01 / EXECUTIVE SUMMARY</span>
-        <h2 class="section-title" id="about-heading">Delivering reliable enterprise workflows &amp; data-driven backends.</h2>
+    <!-- Chapter 02: Detailed Professional Profile & Engineering Pillars -->
+    <section class="section scene-section" id="about" aria-labelledby="about-heading">
+      <div class="section-head reveal-3d">
+        <span class="chapter-tag">02 / PROFESSIONAL PROFILE</span>
+        <h2 class="section-title" id="about-heading">Engineering reliable business workflows and data-driven backends.</h2>
+        <p class="section-desc">
+          Combining Computer Science (Data Science) foundations with hands-on full-time ERPNext &amp; Python delivery.
+        </p>
       </div>
 
-      <div class="bento-grid">
-        <article class="glass-card spotlight-card bento-large reveal">
-          <h3>Professional Profile</h3>
+      <div class="about-grid">
+        <article class="surface-card about-summary-card tilt-3d reveal-3d" data-tilt>
+          <h3>Executive Summary</h3>
           <p>
-            Computer Science graduate specializing in Data Science (<strong>B.Tech 2025</strong>) with practical expertise in <strong>Python, Django, MySQL, and Data Analysis</strong>. After completing a 6-month internship (Mar 2026 – Aug 2026) at <strong>Brilliant Technologies, Hyderabad</strong>, I transitioned into a full-time <strong>Junior Python Developer</strong> role (Sep 2026 – Present) focused on <strong>ERPNext (Frappe)</strong>.
+            Computer Science graduate specializing in Data Science (<strong>B.Tech 2025</strong>) with strong foundations in <strong>Python, Django, MySQL, and Data Analysis</strong>. After completing a 6-month internship at <strong>Brilliant Technologies, Hyderabad</strong> (Mar 2026 &ndash; Aug 2026), I transitioned into a full-time <strong>Junior Python Developer</strong> role (Sep 2026 &ndash; Present).
           </p>
           <p>
-            I design and customize end-to-end <strong>CRM and HRMS</strong> modules, automate operational workflows, and build clean, maintainable backend logic grounded in SDLC, MVC, and Agile practices.
+            In production, I build and customize <strong>ERPNext (Frappe) CRM and HRMS</strong> modules, design automated approval workflows, implement MySQL-backed server logic, and follow structured SDLC, MVC, and Agile engineering practices.
           </p>
-          <div class="meta-pills">
-            <span class="meta-pill">Hyderabad, India</span>
-            <span class="meta-pill">Languages: English, Telugu</span>
-            <span class="meta-pill">SDLC &amp; Agile</span>
-          </div>
+
+          <dl class="quick-facts-grid">
+            <div class="fact-item">
+              <dt>Location</dt>
+              <dd>Hyderabad, Telangana, India</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Languages</dt>
+              <dd>English, Telugu</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Current Company</dt>
+              <dd>Brilliant Technologies</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Methodology</dt>
+              <dd>SDLC, Agile, MVC, OOPS</dd>
+            </div>
+          </dl>
         </article>
 
-        <article class="glass-card spotlight-card bento-small reveal">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-          </div>
-          <h3>ERPNext CRM &amp; HRMS</h3>
-          <p>Customizing Lead/Deal pipelines, Employee, Leave, Attendance, and Payroll modules with automated Frappe workflows.</p>
-        </article>
+        <div class="pillars-stack">
+          <article class="surface-card pillar-card tilt-3d reveal-3d" data-tilt>
+            <span class="mono-meta">Pillar 01</span>
+            <h3>ERPNext (Frappe) CRM &amp; HRMS</h3>
+            <p>
+              End-to-end customization of CRM lead/opportunity pipelines alongside Employee, Leave, Attendance, and Payroll HRMS modules—powered by Frappe server scripts, client-side JS hooks, and automated workflow transitions.
+            </p>
+          </article>
 
-        <article class="glass-card spotlight-card bento-small reveal">
-          <div class="card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="20" x2="18" y2="10"></line>
-              <line x1="12" y1="20" x2="12" y2="4"></line>
-              <line x1="6" y1="20" x2="6" y2="14"></line>
-            </svg>
-          </div>
-          <h3>Data Science &amp; ML</h3>
-          <p>Extracting actionable insights with Pandas, NumPy, Matplotlib, and SQL, and building Logistic Regression risk models.</p>
-        </article>
-      </div>
-    </section>
+          <article class="surface-card pillar-card tilt-3d reveal-3d" data-tilt>
+            <span class="mono-meta">Pillar 02</span>
+            <h3>Python, Django &amp; MySQL Backends</h3>
+            <p>
+              Structured backend development applying OOPS and MVC principles, normalized MySQL database schemas, parameterized SQL queries, and clean CRUD operations built for maintainability.
+            </p>
+          </article>
 
-    <!-- Technical Skills Section -->
-    <section class="section" id="skills" aria-labelledby="skills-heading">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">02 / TECHNICAL CAPABILITIES</span>
-        <h2 class="section-title" id="skills-heading">Core stack, platforms &amp; engineering strengths.</h2>
-      </div>
-
-      <div class="skills-grid">
-        <article class="glass-card spotlight-card skill-card reveal">
-          <div class="skill-card-head">
-            <span class="skill-tag">Languages &amp; Web</span>
-            <span class="skill-count">05</span>
-          </div>
-          <h3>Backend &amp; Web Engineering</h3>
-          <ul class="chip-list">
-            <li class="chip">Python</li>
-            <li class="chip">JavaScript</li>
-            <li class="chip">Django</li>
-            <li class="chip">HTML5</li>
-            <li class="chip">CSS3</li>
-          </ul>
-        </article>
-
-        <article class="glass-card spotlight-card skill-card reveal">
-          <div class="skill-card-head">
-            <span class="skill-tag">Data &amp; Database</span>
-            <span class="skill-count">06</span>
-          </div>
-          <h3>Analytics &amp; Storage</h3>
-          <ul class="chip-list">
-            <li class="chip">MySQL</li>
-            <li class="chip">SQL</li>
-            <li class="chip">Pandas</li>
-            <li class="chip">NumPy</li>
-            <li class="chip">Matplotlib</li>
-            <li class="chip">MS Excel</li>
-          </ul>
-        </article>
-
-        <article class="glass-card spotlight-card skill-card reveal">
-          <div class="skill-card-head">
-            <span class="skill-tag">ERP &amp; Practices</span>
-            <span class="skill-count">08</span>
-          </div>
-          <h3>Platforms &amp; Architecture</h3>
-          <ul class="chip-list">
-            <li class="chip">ERPNext (CRM &amp; HRMS)</li>
-            <li class="chip">Frappe Framework</li>
-            <li class="chip">Git &amp; GitHub</li>
-            <li class="chip">Jupyter</li>
-            <li class="chip">OOPS &amp; MVC</li>
-            <li class="chip">DBMS</li>
-            <li class="chip">SDLC &amp; Agile</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="soft-skills-bar glass-card spotlight-card reveal">
-        <span class="soft-skills-label">Professional Strengths:</span>
-        <div class="chip-list">
-          <span class="chip">Problem Solving</span>
-          <span class="chip">Team Leadership</span>
-          <span class="chip">Logical Thinking</span>
-          <span class="chip">Communication</span>
-          <span class="chip">Time Management</span>
+          <article class="surface-card pillar-card tilt-3d reveal-3d" data-tilt>
+            <span class="mono-meta">Pillar 03</span>
+            <h3>Data Analysis &amp; Machine Learning</h3>
+            <p>
+              Transforming raw tabular datasets into clear insights using Pandas, NumPy, Matplotlib, MS Excel, and SQL, plus supervised classification modeling with Logistic Regression.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Experience Section (Both Full-Time & 6-Month Internship) -->
-    <section class="section" id="experience" aria-labelledby="experience-heading">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">03 / EXPERIENCE</span>
-        <h2 class="section-title" id="experience-heading">Career Progression at Brilliant Technologies.</h2>
+    <!-- Chapter 03: Detailed Experience -->
+    <section class="section scene-section" id="experience" aria-labelledby="experience-heading">
+      <div class="section-head reveal-3d">
+        <span class="chapter-tag">03 / CAREER PROGRESSION</span>
+        <h2 class="section-title" id="experience-heading">Experience at Brilliant Technologies</h2>
+        <p class="section-desc">Continuously delivering ERPNext &amp; Python solutions from a 6-month internship into a full-time engineering role.</p>
       </div>
 
-      <div class="timeline">
-        <article class="timeline-item glass-card spotlight-card reveal">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-meta">
-            <span class="timeline-date">Sep 2026 — Present</span>
-            <span class="timeline-role-badge badge-active">Full-Time</span>
+      <div class="stack-list">
+        <article class="surface-card exp-card tilt-3d reveal-3d" data-tilt>
+          <div class="exp-header-grid">
+            <div>
+              <div class="exp-badges">
+                <span class="badge badge-highlight">Full-Time</span>
+                <span class="mono-meta tabular">Sep 2026 &ndash; Present</span>
+              </div>
+              <h3>Junior Python Developer</h3>
+              <p class="exp-org">Brilliant Technologies &middot; Hyderabad, India</p>
+            </div>
+            <div class="exp-scope-box">
+              <span class="mono-meta">Modules &amp; Focus</span>
+              <p>CRM Pipelines &middot; HRMS Suite &middot; Frappe Workflows &middot; MySQL</p>
+            </div>
           </div>
-          <h3>Junior Python Developer</h3>
-          <p class="timeline-org">Brilliant Technologies &bull; Hyderabad, India</p>
-          <ul class="timeline-bullets">
-            <li>Transitioned to a full-time <strong>Junior Python Developer</strong> role after completing a 6-month internship at Brilliant Technologies.</li>
-            <li>Designing, customizing, and maintaining production <strong>CRM &amp; HRMS</strong> modules in ERPNext tailored to business workflows.</li>
-            <li>Implementing server-side Python logic, client-side JavaScript customizations, automated approvals, and MySQL queries in Frappe.</li>
-            <li>Partnering in Agile delivery cycles for feature enhancements, debugging, and production reliability.</li>
+
+          <ul class="detail-list">
+            <li>Converted to a full-time <strong>Junior Python Developer</strong> position following strong performance during a 6-month internship.</li>
+            <li>Engineering and customizing production <strong>ERPNext (Frappe) CRM</strong> workflows for lead tracking, customer lifecycle stages, and internal coordination.</li>
+            <li>Extending <strong>HRMS modules</strong> (Employee, Leave, Attendance, and Payroll) with Python server logic, JavaScript client scripts, and custom validation rules.</li>
+            <li>Writing optimized MySQL queries, troubleshooting live production edge cases, and delivering sprint commitments in an Agile workflow.</li>
           </ul>
+
+          <div class="tag-row exp-tags">
+            <span class="tag">Python</span>
+            <span class="tag">ERPNext</span>
+            <span class="tag">Frappe</span>
+            <span class="tag">CRM</span>
+            <span class="tag">HRMS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">MySQL</span>
+          </div>
         </article>
 
-        <article class="timeline-item glass-card spotlight-card reveal">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-meta">
-            <span class="timeline-date">Mar 2026 — Aug 2026 (6 Months)</span>
-            <span class="timeline-role-badge">Internship</span>
+        <article class="surface-card exp-card tilt-3d reveal-3d" data-tilt>
+          <div class="exp-header-grid">
+            <div>
+              <div class="exp-badges">
+                <span class="badge badge-accent">Internship</span>
+                <span class="mono-meta tabular">Mar 2026 &ndash; Aug 2026 &middot; 6 Months</span>
+              </div>
+              <h3>Junior Python Developer Intern</h3>
+              <p class="exp-org">Brilliant Technologies &middot; Hyderabad, India</p>
+            </div>
+            <div class="exp-scope-box">
+              <span class="mono-meta">Modules &amp; Focus</span>
+              <p>HRMS Implementation &middot; Workflow Automation &middot; Agile QA</p>
+            </div>
           </div>
-          <h3>Junior Python Developer Intern</h3>
-          <p class="timeline-org">Brilliant Technologies &bull; Hyderabad, India</p>
-          <ul class="timeline-bullets">
-            <li>Developed and customized ERPNext HRMS modules covering Employee, Leave, Attendance, and Payroll operations.</li>
-            <li>Automated internal workflows using the Frappe framework to reduce manual coordination.</li>
-            <li>Built backend functionalities using Python, JavaScript, and MySQL while participating in Agile debugging and testing.</li>
+
+          <ul class="detail-list">
+            <li>Developed and customized core <strong>ERPNext HRMS</strong> modules covering Employee onboarding, Leave management, Attendance tracking, and Payroll processing.</li>
+            <li>Automated multi-level approval workflows using Frappe to improve operational speed and reduce manual follow-ups.</li>
+            <li>Built backend functionalities using Python, JavaScript, and MySQL while participating in Agile debugging, testing, and code reviews.</li>
           </ul>
+
+          <div class="tag-row exp-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Frappe</span>
+            <span class="tag">ERPNext HRMS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Agile &amp; Testing</span>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <div class="section-header-row reveal">
-        <div class="section-header">
-          <span class="section-eyebrow">04 / PROJECTS</span>
-          <h2 class="section-title" id="projects-heading">Selected Engineering &amp; Data Work.</h2>
+    <!-- Chapter 04: Detailed Projects -->
+    <section class="section scene-section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-head-row reveal-3d">
+        <div class="section-head">
+          <span class="chapter-tag">04 / SELECTED WORK</span>
+          <h2 class="section-title" id="projects-heading">Projects &amp; Case Studies</h2>
+          <p class="section-desc">Enterprise ERP implementations, relational database backends, and machine learning / EDA solutions.</p>
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
@@ -374,242 +457,272 @@
       </div>
 
       <div class="projects-grid" id="projectsGrid">
-        <!-- Project 1 -->
-        <article class="glass-card spotlight-card project-card reveal" data-category="backend">
-          <div class="project-preview preview-aurora">
-            <div class="mockup-window">
-              <div class="mockup-bar"><span></span><span></span><span></span></div>
-              <div class="mockup-body mockup-grid-ui">
-                <div class="mini-card"></div>
-                <div class="mini-card"></div>
-                <div class="mini-card"></div>
-                <div class="mini-card"></div>
-              </div>
-            </div>
-            <span class="project-badge">ERPNext / Frappe</span>
+        <article class="surface-card project-card tilt-3d reveal-3d" data-category="backend" data-tilt>
+          <div class="project-top">
+            <span class="mono-meta tabular">PROJECT 01</span>
+            <span class="badge badge-accent">ERPNext / Frappe</span>
           </div>
-
-          <div class="project-content">
-            <h3>Enterprise CRM &amp; HRMS Suite</h3>
-            <p>
-              Implemented and customized ERPNext CRM pipelines and HRMS modules (Employee, Leave, Attendance, Payroll) with automated Frappe workflows.
-            </p>
-            <div class="project-tags">
-              <span>Python</span>
-              <span>Frappe</span>
-              <span>ERPNext</span>
-              <span>MySQL</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="hrms">
-                View Details
-              </button>
-              <span class="scope-note">Enterprise Implementation</span>
-            </div>
+          <h3>Enterprise CRM &amp; HRMS System</h3>
+          <p>
+            Implemented and customized ERPNext CRM pipelines alongside Employee, Leave, Attendance, and Payroll HRMS modules—automating approval flows and backend validation with Frappe, Python, JavaScript, and MySQL.
+          </p>
+          <ul class="project-points">
+            <li>Automated HR &amp; CRM workflow transitions using Frappe hooks</li>
+            <li>Customized client scripts, DocTypes, and MySQL-backed reports</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Frappe</span>
+            <span class="tag">ERPNext</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">MySQL</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="hrms">
+              Read full case study
+            </button>
           </div>
         </article>
 
-        <!-- Project 2 -->
-        <article class="glass-card spotlight-card project-card reveal" data-category="data">
-          <div class="project-preview preview-emerald">
-            <div class="mockup-window">
-              <div class="mockup-bar"><span></span><span></span><span></span></div>
-              <div class="mockup-body">
-                <div class="mockup-chart">
-                  <span style="height: 45%"></span>
-                  <span style="height: 78%"></span>
-                  <span style="height: 58%"></span>
-                  <span style="height: 90%"></span>
-                  <span style="height: 72%"></span>
-                </div>
-                <div class="mockup-lines">
-                  <span></span><span></span>
-                </div>
-              </div>
-            </div>
-            <span class="project-badge">Machine Learning</span>
+        <article class="surface-card project-card tilt-3d reveal-3d" data-category="data" data-tilt>
+          <div class="project-top">
+            <span class="mono-meta tabular">PROJECT 02</span>
+            <span class="badge badge-highlight">Team Lead &middot; ML</span>
           </div>
-
-          <div class="project-content">
-            <h3>Customer Loan Prediction Analysis</h3>
-            <p>
-              Led a 3-member team for 4 months building a Logistic Regression model to evaluate predictive credit risk and guide loan approval decisions.
-            </p>
-            <div class="project-tags">
-              <span>Python</span>
-              <span>Logistic Regression</span>
-              <span>Pandas</span>
-              <span>Team Lead</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="loan">
-                View Details
-              </button>
-              <span class="scope-note">ML Case Study</span>
-            </div>
+          <h3>Customer Loan Prediction Analysis</h3>
+          <p>
+            Led a 3-member team for 4 months to build a Logistic Regression predictive risk model supporting data-driven loan approval decisions—owning task delegation, accuracy review, and technical troubleshooting.
+          </p>
+          <ul class="project-points">
+            <li>Supervised a 3-member team over a 4-month delivery timeline</li>
+            <li>Delivered risk evaluation report based on Logistic Regression accuracy</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Logistic Regression</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="loan">
+              Read full case study
+            </button>
           </div>
         </article>
 
-        <!-- Project 3 -->
-        <article class="glass-card spotlight-card project-card reveal" data-category="backend">
-          <div class="project-preview preview-amber">
-            <div class="mockup-window">
-              <div class="mockup-bar"><span></span><span></span><span></span></div>
-              <div class="mockup-body mockup-rows">
-                <div class="mockup-row"></div>
-                <div class="mockup-row"></div>
-                <div class="mockup-row short"></div>
-              </div>
-            </div>
-            <span class="project-badge">Python &amp; MySQL</span>
+        <article class="surface-card project-card tilt-3d reveal-3d" data-category="backend" data-tilt>
+          <div class="project-top">
+            <span class="mono-meta tabular">PROJECT 03</span>
+            <span class="badge">Python &amp; MySQL</span>
           </div>
-
-          <div class="project-content">
-            <h3>Student Management System</h3>
-            <p>
-              Built a modular CRUD application with Python and MySQL to manage student profiles, enrollments, and relational record updates.
-            </p>
-            <div class="project-tags">
-              <span>Python</span>
-              <span>MySQL</span>
-              <span>SQL</span>
-              <span>CRUD</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="student">
-                View Details
-              </button>
-              <span class="scope-note">Backend App</span>
-            </div>
+          <h3>Student Management System</h3>
+          <p>
+            Engineered a full CRUD database application in Python and MySQL to manage student admissions, profile records, course mappings, and relational updates with strict schema integrity.
+          </p>
+          <ul class="project-points">
+            <li>Normalized MySQL tables with primary/foreign key constraints</li>
+            <li>Modular Python CRUD operations with input validation</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">SQL</span>
+            <span class="tag">DBMS</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="student">
+              Read full case study
+            </button>
           </div>
         </article>
 
-        <!-- Project 4 -->
-        <article class="glass-card spotlight-card project-card reveal" data-category="data">
-          <div class="project-preview preview-indigo">
-            <div class="mockup-window">
-              <div class="mockup-bar"><span></span><span></span><span></span></div>
-              <div class="mockup-body">
-                <div class="mockup-chart">
-                  <span style="height: 62%"></span>
-                  <span style="height: 40%"></span>
-                  <span style="height: 85%"></span>
-                  <span style="height: 64%"></span>
-                  <span style="height: 94%"></span>
-                </div>
-                <div class="mockup-lines">
-                  <span></span><span></span>
-                </div>
-              </div>
-            </div>
-            <span class="project-badge">Data Analytics</span>
+        <article class="surface-card project-card tilt-3d reveal-3d" data-category="data" data-tilt>
+          <div class="project-top">
+            <span class="mono-meta tabular">PROJECT 04</span>
+            <span class="badge">Data Analytics</span>
           </div>
-
-          <div class="project-content">
-            <h3>Exploratory Data Analysis (EDA)</h3>
-            <p>
-              Processed and visualized multi-column datasets in Jupyter using Pandas, NumPy, and Matplotlib to surface trends and data quality insights.
-            </p>
-            <div class="project-tags">
-              <span>Python</span>
-              <span>Pandas</span>
-              <span>NumPy</span>
-              <span>Matplotlib</span>
-            </div>
-            <div class="project-actions">
-              <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="eda">
-                View Details
-              </button>
-              <span class="scope-note">Data Analysis</span>
-            </div>
+          <h3>Exploratory Data Analysis (EDA) Suite</h3>
+          <p>
+            Conducted end-to-end exploratory analysis across structured datasets in Jupyter—cleaning missing values, profiling outliers, and plotting actionable distribution and correlation visuals.
+          </p>
+          <ul class="project-points">
+            <li>Data wrangling &amp; anomaly cleanup using Pandas and NumPy</li>
+            <li>Visual storytelling and trend charts with Matplotlib</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Jupyter</span>
+          </div>
+          <div class="project-footer">
+            <button type="button" class="btn btn-sm btn-secondary view-case-btn" data-project="eda">
+              Read full case study
+            </button>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Education & Certifications Section -->
-    <section class="section" id="education" aria-labelledby="education-heading">
-      <div class="section-header reveal">
-        <span class="section-eyebrow">05 / EDUCATION &amp; CERTIFICATIONS</span>
-        <h2 class="section-title" id="education-heading">Academic Foundation &amp; Verified Credentials.</h2>
+    <!-- Chapter 05: Comprehensive Technical Skills -->
+    <section class="section scene-section" id="skills" aria-labelledby="skills-heading">
+      <div class="section-head reveal-3d">
+        <span class="chapter-tag">05 / TECHNICAL MATRIX</span>
+        <h2 class="section-title" id="skills-heading">Skills, Frameworks &amp; Engineering Foundations</h2>
+        <p class="section-desc">Tools and concepts applied across ERPNext enterprise customization, backend APIs, and data analysis.</p>
+      </div>
+
+      <div class="skills-grid-4">
+        <article class="surface-card skill-card tilt-3d reveal-3d" data-tilt>
+          <span class="mono-meta">01 &middot; Languages &amp; Web</span>
+          <h3>Application Stack</h3>
+          <ul class="tag-row">
+            <li class="tag">Python</li>
+            <li class="tag">JavaScript</li>
+            <li class="tag">Django</li>
+            <li class="tag">HTML5</li>
+            <li class="tag">CSS3</li>
+          </ul>
+        </article>
+
+        <article class="surface-card skill-card tilt-3d reveal-3d" data-tilt>
+          <span class="mono-meta">02 &middot; ERP Platform</span>
+          <h3>ERPNext &amp; Frappe</h3>
+          <ul class="tag-row">
+            <li class="tag">ERPNext CRM</li>
+            <li class="tag">ERPNext HRMS</li>
+            <li class="tag">Frappe Framework</li>
+            <li class="tag">Workflow Automation</li>
+            <li class="tag">Client/Server Scripts</li>
+          </ul>
+        </article>
+
+        <article class="surface-card skill-card tilt-3d reveal-3d" data-tilt>
+          <span class="mono-meta">03 &middot; Data &amp; SQL</span>
+          <h3>Analytics &amp; Storage</h3>
+          <ul class="tag-row">
+            <li class="tag">MySQL</li>
+            <li class="tag">SQL</li>
+            <li class="tag">Pandas</li>
+            <li class="tag">NumPy</li>
+            <li class="tag">Matplotlib</li>
+            <li class="tag">MS Excel</li>
+          </ul>
+        </article>
+
+        <article class="surface-card skill-card tilt-3d reveal-3d" data-tilt>
+          <span class="mono-meta">04 &middot; Practices &amp; Tools</span>
+          <h3>Software Engineering</h3>
+          <ul class="tag-row">
+            <li class="tag">Git &amp; GitHub</li>
+            <li class="tag">Jupyter</li>
+            <li class="tag">OOPS</li>
+            <li class="tag">DBMS</li>
+            <li class="tag">MVC</li>
+            <li class="tag">SDLC &amp; Agile</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="surface-card strengths-row reveal-3d">
+        <span class="mono-meta">Leadership &amp; Soft Skills</span>
+        <div class="tag-row">
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Team Leadership</span>
+          <span class="tag">Logical Thinking</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Time Management</span>
+          <span class="tag">Creative Ideas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 06: Education & Certifications -->
+    <section class="section scene-section" id="education" aria-labelledby="education-heading">
+      <div class="section-head reveal-3d">
+        <span class="chapter-tag">06 / CREDENTIALS</span>
+        <h2 class="section-title" id="education-heading">Education &amp; Certifications</h2>
+        <p class="section-desc">Academic specialization in Computer Science &amp; Data Science alongside verified technical bootcamps.</p>
       </div>
 
       <div class="edu-cert-grid">
-        <div class="timeline">
-          <article class="timeline-item glass-card spotlight-card reveal">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-meta">
-              <span class="timeline-date">2021 — 2025</span>
-              <span class="timeline-role-badge">CGPA: 7.2</span>
+        <div class="stack-list">
+          <article class="surface-card edu-card tilt-3d reveal-3d" data-tilt>
+            <div class="edu-meta">
+              <span class="mono-meta tabular">2021 &ndash; 2025</span>
+              <span class="badge badge-highlight tabular">CGPA: 7.2 (72%)</span>
             </div>
-            <h3>B.Tech — CSE (Data Science)</h3>
-            <p class="timeline-org">St. Mary’s Engineering College &bull; Hyderabad</p>
+            <h3>B.Tech &mdash; Computer Science &amp; Engineering (Data Science)</h3>
+            <p class="edu-school">St. Mary&rsquo;s Engineering College &middot; Hyderabad</p>
+            <p>Core coursework in Data Structures, DBMS, Python Programming, Machine Learning, and Software Engineering.</p>
           </article>
 
-          <article class="timeline-item glass-card spotlight-card reveal">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-meta">
-              <span class="timeline-date">2019 — 2021</span>
-              <span class="timeline-role-badge">GPA: 8.56</span>
+          <article class="surface-card edu-card tilt-3d reveal-3d" data-tilt>
+            <div class="edu-meta">
+              <span class="mono-meta tabular">2019 &ndash; 2021</span>
+              <span class="badge tabular">GPA: 8.56 (85.6%)</span>
             </div>
             <h3>Intermediate (MPC)</h3>
-            <p class="timeline-org">Geethanjali Junior College &bull; Gajwel</p>
+            <p class="edu-school">Geethanjali Junior College &middot; Gajwel</p>
+            <p>Mathematics, Physics, and Chemistry track building strong quantitative and analytical reasoning.</p>
           </article>
 
-          <article class="timeline-item glass-card spotlight-card reveal">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-meta">
-              <span class="timeline-date">2019</span>
-              <span class="timeline-role-badge">GPA: 9.5</span>
+          <article class="surface-card edu-card tilt-3d reveal-3d" data-tilt>
+            <div class="edu-meta">
+              <span class="mono-meta tabular">2019</span>
+              <span class="badge tabular">GPA: 9.5 (95%)</span>
             </div>
-            <h3>SSC (Secondary School)</h3>
-            <p class="timeline-org">ZPHS Ahmadipur</p>
+            <h3>SSC (Secondary School Certificate)</h3>
+            <p class="edu-school">ZPHS Ahmadipur</p>
+            <p>Graduated with 95% distinction across foundational sciences and mathematics.</p>
           </article>
         </div>
 
-        <div class="certs-stack">
-          <article class="glass-card spotlight-card cert-card reveal">
-            <span class="cert-issuer">LetsUpgrade</span>
+        <div class="stack-list">
+          <article class="surface-card cert-card tilt-3d reveal-3d" data-tilt>
+            <span class="mono-meta">LetsUpgrade &middot; Certification</span>
             <h3>Python Bootcamp</h3>
-            <p>Hands-on certification in Python programming, core syntax, and problem solving.</p>
+            <p>Hands-on certification covering Python data structures, modular functions, scripting, and problem solving.</p>
           </article>
 
-          <article class="glass-card spotlight-card cert-card reveal">
-            <span class="cert-issuer">LetsUpgrade</span>
+          <article class="surface-card cert-card tilt-3d reveal-3d" data-tilt>
+            <span class="mono-meta">LetsUpgrade &middot; Certification</span>
             <h3>MySQL Bootcamp</h3>
-            <p>Relational schema design, SQL querying, joins, and database operations in MySQL.</p>
+            <p>Practical certification in relational schema modeling, SQL querying, joins, aggregations, and CRUD workflows.</p>
           </article>
 
-          <article class="glass-card spotlight-card cert-card reveal">
-            <span class="cert-issuer">HP Life</span>
+          <article class="surface-card cert-card tilt-3d reveal-3d" data-tilt>
+            <span class="mono-meta">HP Life &middot; Certification</span>
             <h3>Data Analytics</h3>
-            <p>Practical training in interpreting business data and structuring analytical insights.</p>
+            <p>Applied training in interpreting datasets, identifying business trends, and structuring data-driven decisions.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
-      <div class="contact-wrapper glass-card spotlight-card reveal">
+    <!-- Chapter 07: Contact Section -->
+    <section class="section scene-section" id="contact" aria-labelledby="contact-heading">
+      <div class="surface-card contact-wrapper reveal-3d">
         <div class="contact-info">
-          <span class="section-eyebrow">06 / CONTACT</span>
-          <h2 class="section-title" id="contact-heading">Let’s connect directly.</h2>
-          <p>
-            Available for Python Developer, ERPNext (Frappe), and Data Science opportunities. Reach out instantly via Call, WhatsApp, or Email—or use the form.
-          </p>
+          <div class="section-head">
+            <span class="chapter-tag">07 / DIRECT CONTACT</span>
+            <h2 class="section-title" id="contact-heading">Connect directly</h2>
+            <p class="section-desc">
+              Available for Junior Python Developer, ERPNext (Frappe), and Data Science roles or project collaborations via Call, WhatsApp, or Email.
+            </p>
+          </div>
 
-          <!-- Direct Working Action Buttons -->
           <div class="contact-channels">
             <a href="tel:+919347651374" class="channel-card" aria-label="Call +91 9347651374">
-              <span class="channel-icon channel-call">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                 </svg>
               </span>
               <span class="channel-text">
                 <strong>Call Directly</strong>
-                <span>+91 9347651374</span>
+                <span class="tabular">+91 9347651374</span>
               </span>
             </a>
 
@@ -620,20 +733,20 @@
               class="channel-card"
               aria-label="Chat on WhatsApp"
             >
-              <span class="channel-icon channel-wa">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span class="channel-icon channel-highlight">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 </svg>
               </span>
               <span class="channel-text">
                 <strong>WhatsApp</strong>
-                <span>Chat on +91 9347651374</span>
+                <span class="tabular">+91 9347651374</span>
               </span>
             </a>
 
             <a href="mailto:shigullabhanu18@gmail.com" class="channel-card" aria-label="Email shigullabhanu18@gmail.com">
-              <span class="channel-icon channel-mail">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span class="channel-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                   <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
@@ -647,42 +760,42 @@
 
           <div class="copy-bar">
             <button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="shigullabhanu18@gmail.com" data-label="Email">
-              Copy Email
+              Copy email
             </button>
             <button type="button" class="btn btn-sm btn-ghost copy-btn" data-copy="+91 9347651374" data-label="Phone">
-              Copy Phone
+              Copy phone
             </button>
           </div>
         </div>
 
-        <!-- Interactive Form with Channel Selection & Animated Confirmation -->
+        <!-- Contact Form with Channel Selection & 3D Confirmation Animation -->
         <div class="contact-form-shell">
           <form class="contact-form" id="contactForm" novalidate>
             <div class="form-group">
-              <label for="nameInput">Your Name</label>
-              <input type="text" id="nameInput" name="name" placeholder="Enter your full name" required />
+              <label for="nameInput">Name</label>
+              <input type="text" id="nameInput" name="name" placeholder="Your full name" required />
             </div>
 
             <div class="form-group">
-              <label for="emailInput">Your Email or Phone</label>
+              <label for="emailInput">Email or phone</label>
               <input type="text" id="emailInput" name="contact" placeholder="you@company.com or +91..." required />
             </div>
 
             <div class="form-group">
               <label for="messageInput">Message</label>
-              <textarea id="messageInput" name="message" rows="4" placeholder="Share role details or project requirements..." required></textarea>
+              <textarea id="messageInput" name="message" rows="4" placeholder="Share role details, interview schedule, or project scope..." required></textarea>
             </div>
 
             <div class="send-via-row" role="group" aria-label="Choose delivery method">
               <button type="button" class="via-pill active" data-via="whatsapp" aria-pressed="true">
-                Via WhatsApp
+                WhatsApp
               </button>
               <button type="button" class="via-pill" data-via="email" aria-pressed="false">
-                Via Email App
+                Email app
               </button>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-full submit-btn" id="submitBtn">
+            <button type="submit" class="btn btn-highlight btn-full submit-btn" id="submitBtn">
               <span class="submit-text">Send via WhatsApp</span>
               <svg class="submit-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -691,28 +804,22 @@
             </button>
           </form>
 
-          <!-- Animated Send Success State -->
+          <!-- 3D Animated Send Confirmation State -->
           <div class="send-success-overlay" id="sendSuccess" hidden aria-live="polite">
             <div class="success-ring">
               <span class="success-pulse" aria-hidden="true"></span>
-              <span class="spark s1" aria-hidden="true"></span>
-              <span class="spark s2" aria-hidden="true"></span>
-              <span class="spark s3" aria-hidden="true"></span>
-              <span class="spark s4" aria-hidden="true"></span>
-              <span class="spark s5" aria-hidden="true"></span>
-              <span class="spark s6" aria-hidden="true"></span>
               <svg class="checkmark-svg" viewBox="0 0 52 52" aria-hidden="true">
                 <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none"></circle>
                 <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"></path>
               </svg>
             </div>
-            <h3 id="successTitle">Message Dispatched!</h3>
+            <h3 id="successTitle">Message prepared</h3>
             <p id="successDesc">Opening WhatsApp with your message pre-filled.</p>
             <div class="success-actions">
-              <a href="https://wa.me/919347651374" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" id="successLaunchLink">
-                Open Link
+              <a href="https://wa.me/919347651374" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-highlight" id="successLaunchLink">
+                Open WhatsApp
               </a>
-              <button type="button" class="btn btn-sm btn-secondary" id="resetFormBtn">Send Another</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="resetFormBtn">Send another</button>
             </div>
           </div>
         </div>
@@ -722,37 +829,48 @@
 
   <!-- Footer -->
   <footer class="site-footer container">
-    <p>&copy; <span id="currentYear">2026</span> Bhanu Shigulla &bull; Hyderabad, India</p>
+    <p>&copy; <span id="currentYear">2026</span> Bhanu Shigulla &middot; Hyderabad, India</p>
     <div class="footer-links">
       <a href="https://www.linkedin.com/in/shigulla-bhanu-9b505432b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://github.com/55bhanu" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://55bhanu.github.io/portfolio/" target="_blank" rel="noopener noreferrer">GitHub.io</a>
+      <a href="https://github.com/bhanushigulla" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://bhanushigulla.github.io/Shigulla-Bhanu-Portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a>
       <a href="https://wa.me/919347651374" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="mailto:shigullabhanu18@gmail.com">Email</a>
-      <a href="#top" class="back-to-top">Top &uarr;</a>
+      <a href="#hero">Top</a>
     </div>
   </footer>
 
-  <!-- Project Details Modal -->
+  <!-- Detailed Project Case Study Modal -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-dialog glass-card">
+    <div class="modal-dialog surface-card">
       <button type="button" class="icon-btn modal-close" id="modalCloseBtn" aria-label="Close project details">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
-      <span class="section-eyebrow" id="modalCategory">PROJECT DETAILS</span>
+      <span class="mono-meta" id="modalCategory">Project case study</span>
       <h3 class="modal-title" id="modalTitle">Project Title</h3>
       <p class="modal-summary" id="modalSummary"></p>
 
+      <div class="modal-two-col">
+        <div class="modal-subblock">
+          <h4>Problem &amp; Objective</h4>
+          <p id="modalChallenge"></p>
+        </div>
+        <div class="modal-subblock">
+          <h4>Architecture &amp; Execution</h4>
+          <p id="modalSolution"></p>
+        </div>
+      </div>
+
       <div class="modal-highlights">
-        <h4>Key Deliverables &amp; Highlights</h4>
+        <h4>Key Deliverables</h4>
         <ul id="modalImpactList"></ul>
       </div>
 
       <div class="modal-footer">
-        <div class="project-tags" id="modalTags"></div>
+        <div class="tag-row" id="modalTags"></div>
       </div>
     </div>
   </div>
@@ -760,6 +878,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

@@ -839,6 +839,7 @@
       closeProjectModal();
       closeMobileDrawer();
       toggleColorPopover(false);
+      toggleAiPanel(false);
     }
   });
 
@@ -956,4 +957,612 @@
   resetFormBtn?.addEventListener('click', () => {
     if (sendSuccess) sendSuccess.hidden = true;
   });
+
+  // =========================================================================
+  // 9. Context-Aware AI Portfolio Assistant (Streaming + General + Profile)
+  // =========================================================================
+  const aiBotToggle = document.getElementById('aiBotToggle');
+  const aiBotPanel = document.getElementById('aiBotPanel');
+  const aiCloseBtn = document.getElementById('aiCloseBtn');
+  const aiClearBtn = document.getElementById('aiClearBtn');
+  const aiMessages = document.getElementById('aiMessages');
+  const aiForm = document.getElementById('aiForm');
+  const aiInput = document.getElementById('aiInput');
+  const aiStatusText = document.getElementById('aiStatusText');
+  const aiVoiceToggle = document.getElementById('aiVoiceToggle');
+  const aiMicBtn = document.getElementById('aiMicBtn');
+  const aiQuickChips = document.querySelectorAll('.ai-chip');
+
+  let aiInitialized = false;
+  let isStreaming = false;
+  let lastTopic = null;
+  let autoSpeak = false;
+  let activeListenBtn = null;
+  const speechSupported = 'speechSynthesis' in window;
+
+  if (!speechSupported && aiVoiceToggle) {
+    aiVoiceToggle.style.display = 'none';
+  }
+
+  function stripMarkdownForSpeech(markdownText) {
+    return markdownText
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/^\s*[-•*]\s+/gm, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function stopSpeaking() {
+    if (speechSupported) {
+      window.speechSynthesis.cancel();
+    }
+    if (activeListenBtn) {
+      activeListenBtn.classList.remove('is-speaking');
+      activeListenBtn.textContent = 'Listen';
+      activeListenBtn = null;
+    }
+    if (aiStatusText && !isStreaming) {
+      aiStatusText.textContent = 'Online · Ask anything';
+    }
+  }
+
+  function speakText(markdownText, triggerBtn = null) {
+    if (!speechSupported) return;
+    if (triggerBtn && triggerBtn === activeListenBtn) {
+      stopSpeaking();
+      return;
+    }
+
+    stopSpeaking();
+    const spoken = stripMarkdownForSpeech(markdownText);
+    if (!spoken) return;
+
+    const utterance = new SpeechSynthesisUtterance(spoken);
+    utterance.rate = 1.02;
+    utterance.pitch = 1.0;
+
+    const voices = window.speechSynthesis.getVoices();
+    const preferred =
+      voices.find((v) => /natural|online|google/i.test(v.name) && /^en/i.test(v.lang)) ||
+      voices.find((v) => /en-IN/i.test(v.lang)) ||
+      voices.find((v) => /^en/i.test(v.lang));
+    if (preferred) utterance.voice = preferred;
+
+    if (triggerBtn) {
+      activeListenBtn = triggerBtn;
+      triggerBtn.classList.add('is-speaking');
+      triggerBtn.textContent = 'Stop';
+    }
+
+    utterance.onstart = () => {
+      if (aiStatusText && !isStreaming) aiStatusText.textContent = 'Speaking...';
+    };
+    utterance.onend = () => {
+      if (activeListenBtn) {
+        activeListenBtn.classList.remove('is-speaking');
+        activeListenBtn.textContent = 'Listen';
+        activeListenBtn = null;
+      }
+      if (aiStatusText && !isStreaming) aiStatusText.textContent = 'Online · Ask anything';
+    };
+    utterance.onerror = () => {
+      stopSpeaking();
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  aiVoiceToggle?.addEventListener('click', () => {
+    if (!speechSupported) {
+      showToast('Voice playback is not supported in this browser.');
+      return;
+    }
+    autoSpeak = !autoSpeak;
+    aiVoiceToggle.classList.toggle('is-on', autoSpeak);
+    aiVoiceToggle.setAttribute('aria-pressed', String(autoSpeak));
+    if (!autoSpeak) {
+      stopSpeaking();
+      showToast('Auto-speak off');
+    } else {
+      showToast('Auto-speak on');
+    }
+  });
+
+  // Safe inline markdown renderer (**bold** and `code`)
+  function renderFormattedLine(container, text) {
+    const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+    let lastIndex = 0;
+    let match;
+    while ((match = tokenRegex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      const token = match[0];
+      if (token.startsWith('**')) {
+        const strong = document.createElement('strong');
+        strong.textContent = token.slice(2, -2);
+        container.appendChild(strong);
+      } else {
+        const code = document.createElement('code');
+        code.textContent = token.slice(1, -1);
+        container.appendChild(code);
+      }
+      lastIndex = tokenRegex.lastIndex;
+    }
+    if (lastIndex < text.length) {
+      container.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+  }
+
+  function renderRichContent(bodyEl, markdownText) {
+    bodyEl.innerHTML = '';
+    const blocks = markdownText.split(/\n\n+/);
+    blocks.forEach((block) => {
+      const lines = block.split('\n').filter((l) => l.trim().length > 0);
+      const isList = lines.length > 0 && lines.every((l) => /^[-•*]\s+/.test(l.trim()));
+      if (isList) {
+        const ul = document.createElement('ul');
+        lines.forEach((line) => {
+          const li = document.createElement('li');
+          renderFormattedLine(li, line.trim().replace(/^[-•*]\s+/, ''));
+          ul.appendChild(li);
+        });
+        bodyEl.appendChild(ul);
+      } else {
+        const p = document.createElement('p');
+        renderFormattedLine(p, lines.join(' '));
+        bodyEl.appendChild(p);
+      }
+    });
+  }
+
+  function appendUserBubble(text) {
+    if (!aiMessages) return;
+    const bubble = document.createElement('div');
+    bubble.className = 'ai-msg ai-msg-user';
+    bubble.textContent = text;
+    aiMessages.appendChild(bubble);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+  }
+
+  function appendActionButtons(bubble, actions, rawText = '') {
+    const hasActions = actions && actions.length > 0;
+    if (!hasActions && (!speechSupported || !rawText)) return;
+
+    const row = document.createElement('div');
+    row.className = 'ai-msg-actions';
+
+    if (speechSupported && rawText) {
+      const listenBtn = document.createElement('button');
+      listenBtn.type = 'button';
+      listenBtn.className = 'ai-listen-btn';
+      listenBtn.textContent = 'Listen';
+      listenBtn.addEventListener('click', () => speakText(rawText, listenBtn));
+      row.appendChild(listenBtn);
+    }
+
+    if (hasActions) {
+      actions.forEach((act) => {
+        if (act.href) {
+          const a = document.createElement('a');
+          a.className = 'ai-msg-link';
+          a.href = act.href;
+          a.textContent = act.label;
+          if (act.external) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          row.appendChild(a);
+        } else if (act.sectionId) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'ai-msg-link';
+          b.textContent = act.label;
+          b.addEventListener('click', () => {
+            stopStoryPlayback();
+            document.getElementById(act.sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          row.appendChild(b);
+        }
+      });
+    }
+    bubble.appendChild(row);
+  }
+
+  function streamBotReply(fullText, actions = [], instant = false) {
+    if (!aiMessages) return;
+    const bubble = document.createElement('div');
+    bubble.className = 'ai-msg ai-msg-bot';
+    const bodyEl = document.createElement('div');
+    bodyEl.className = 'ai-msg-body';
+    bubble.appendChild(bodyEl);
+    aiMessages.appendChild(bubble);
+
+    if (instant) {
+      renderRichContent(bodyEl, fullText);
+      appendActionButtons(bubble, actions, fullText);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+      return;
+    }
+
+    isStreaming = true;
+    if (aiStatusText) aiStatusText.textContent = 'Thinking...';
+
+    const dots = document.createElement('div');
+    dots.className = 'ai-typing-dots';
+    dots.innerHTML = '<span></span><span></span><span></span>';
+    bodyEl.appendChild(dots);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+
+    setTimeout(() => {
+      if (aiStatusText) aiStatusText.textContent = 'Replying...';
+      const tokens = fullText.split(/(\s+)/);
+      let cursor = 0;
+      let built = '';
+
+      const step = () => {
+        const chunk = Math.min(3, tokens.length - cursor);
+        for (let i = 0; i < chunk; i++) {
+          built += tokens[cursor++];
+        }
+        renderRichContent(bodyEl, built);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+
+        if (cursor < tokens.length) {
+          setTimeout(step, 24);
+        } else {
+          appendActionButtons(bubble, actions, fullText);
+          aiMessages.scrollTop = aiMessages.scrollHeight;
+          isStreaming = false;
+          if (aiStatusText) aiStatusText.textContent = 'Online · Ask anything';
+          if (autoSpeak) {
+            const listenBtn = bubble.querySelector('.ai-listen-btn');
+            speakText(fullText, listenBtn);
+          }
+        }
+      };
+
+      step();
+    }, 340);
+  }
+
+  // Safe arithmetic helper for general utility math questions (no eval)
+  function trySolveMath(query) {
+    const clean = query.toLowerCase().replace(/what is|calculate|solve|=|\?/g, '').trim();
+    const match = clean.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/%x])\s*(-?\d+(?:\.\d+)?)$/);
+    if (!match) return null;
+    const a = parseFloat(match[1]);
+    const op = match[2];
+    const b = parseFloat(match[3]);
+    let res;
+    if (op === '+') res = a + b;
+    else if (op === '-') res = a - b;
+    else if (op === '*' || op === 'x') res = a * b;
+    else if (op === '/') res = b !== 0 ? a / b : 'undefined (division by zero)';
+    else if (op === '%') res = b !== 0 ? a % b : 'undefined';
+    return `Here is the calculation:\n\n- \`${a} ${op} ${b} = ${typeof res === 'number' ? Number(res.toFixed(6)) : res}\``;
+  }
+
+  function buildAiReply(rawQuery) {
+    const q = rawQuery.trim();
+    const ql = q.toLowerCase();
+
+    // 1. Safe Math Calculation
+    const mathAnswer = trySolveMath(q);
+    if (mathAnswer) {
+      return { text: mathAnswer, actions: [] };
+    }
+
+    // 2. Time / Date Questions
+    if (/\b(time|date|today|day is it)\b/.test(ql) && !/full.?time|part.?time|time management/.test(ql)) {
+      const now = new Date();
+      const istTime = new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        dateStyle: 'full',
+        timeStyle: 'short',
+      }).format(now);
+      return {
+        text: `The current time in Hyderabad, India (IST) is **${istTime}**.`,
+        actions: [],
+      };
+    }
+
+    // 3. Follow-up Context Resolution ("tell me more", "what tech", "first one", "stack")
+    if (lastTopic && /^(more|tell me more|details|what tech|tech stack|how|explain|elaborate|why|and\?)/.test(ql)) {
+      if (lastTopic === 'experience') {
+        return {
+          text: 'At **Brilliant Technologies (Mar 2026 – Present)**, Bhanu works full-time in an Agile environment:\n\n- **CRM Customization:** Lead pipelines, customer lifecycle stages, and validation rules.\n- **HRMS Modules:** Employee onboarding, Leave workflows, Attendance, and Payroll.\n- **Core Tech:** Python server scripts, Frappe automated workflows, JavaScript client hooks, and MySQL.',
+          actions: [{ label: 'Jump to Experience', sectionId: 'experience' }],
+        };
+      }
+      if (lastTopic === 'projects') {
+        return {
+          text: 'Here is a deeper look at two standout projects:\n\n- **Enterprise CRM & HRMS (ERPNext / Frappe):** Automated approval flows and custom DocType logic using `Python`, `JavaScript`, and `MySQL`.\n- **Customer Loan Prediction (ML):** Led a 3-member team for 4 months using `Logistic Regression`, `Pandas`, and `NumPy` to score loan risk.',
+          actions: [{ label: 'View Projects', sectionId: 'projects' }],
+        };
+      }
+    }
+
+    // 4. Recruiter / Summary / Hiring / Why Hire Bhanu
+    if (/recruiter|summar|why hire|strength|about bhanu|who is bhanu|profile|overview|introduce/.test(ql)) {
+      lastTopic = 'experience';
+      return {
+        text: 'I am **Bhanu Shigulla’s Personal AI Assistant**. Here is a quick executive summary:\n\n- **Current Role:** Full-Time **Junior Python Developer** at **Brilliant Technologies, Hyderabad** (`Mar 2026 – Present`).\n- **Core Focus:** Production **ERPNext (Frappe) CRM & HRMS** workflows, Python/Django backends, and MySQL.\n- **Education:** **B.Tech CSE (Data Science)**, 2025 (CGPA `7.2`), backed by ML & Data Analytics projects.',
+        actions: [
+          { label: 'View Experience', sectionId: 'experience' },
+          { label: 'Contact Bhanu', sectionId: 'contact' },
+        ],
+      };
+    }
+
+    // 5. Experience / Full-Time / Brilliant Technologies
+    if (/experience|full.?time|brilliant|current role|job|career|company|working/.test(ql)) {
+      lastTopic = 'experience';
+      return {
+        text: 'Bhanu works **full-time** as a **Junior Python Developer** at **Brilliant Technologies, Hyderabad** (`Mar 2026 – Present`).\n\n- Customizes production **ERPNext (Frappe) CRM & HRMS** modules (Lead pipelines, Employee, Leave, Attendance, Payroll).\n- Writes Python server logic, JavaScript client scripts, and optimized MySQL queries in Agile sprints.',
+        actions: [{ label: 'Go to Experience', sectionId: 'experience' }],
+      };
+    }
+
+    // 6. General Tech Concept + Bhanu Connection (Frappe, ERPNext, Python, Django, SQL, ML, EDA, Agile, OOPS, MVC)
+    if (/what is (erpnext|frappe)|explain (erpnext|frappe)|about (erpnext|frappe)/.test(ql)) {
+      lastTopic = 'experience';
+      return {
+        text: '**Frappe** is a full-stack Python & JavaScript metadata-driven web framework, and **ERPNext** is the open-source enterprise ERP built on top of it.\n\nBhanu uses both daily at **Brilliant Technologies** to customize **CRM** pipelines, **HRMS** modules (Employee, Leave, Attendance, Payroll), and automated server/client workflows backed by MySQL.',
+        actions: [{ label: 'See ERPNext Work', sectionId: 'projects' }],
+      };
+    }
+
+    if (/what is (python|django|sql|mysql|pandas|numpy|matplotlib|logistic regression|machine learning|\bml\b|\beda\b|\boops\b|\bmvc\b|\bsdlc\b|agile|\bapi\b|rest)/.test(ql)) {
+      if (/django/.test(ql)) {
+        return {
+          text: '**Django** is a high-level Python web framework following the MVT/MVC architecture for rapid, secure backend development with an ORM, routing, and admin interface. Bhanu uses Python & Django alongside MySQL for structured backend systems.',
+          actions: [{ label: 'View Skills', sectionId: 'skills' }],
+        };
+      }
+      if (/logistic regression|machine learning|\bml\b/.test(ql)) {
+        lastTopic = 'projects';
+        return {
+          text: '**Logistic Regression** is a supervised machine learning classification algorithm used to predict binary or categorical probabilities (like loan approval vs. risk).\n\nBhanu led a 3-member team for 4 months building a **Customer Loan Prediction** model with Logistic Regression, Pandas, and NumPy.',
+          actions: [{ label: 'View ML Project', sectionId: 'projects' }],
+        };
+      }
+      if (/\beda\b|pandas|numpy|matplotlib/.test(ql)) {
+        lastTopic = 'projects';
+        return {
+          text: '**Exploratory Data Analysis (EDA)** is the process of cleaning, profiling, and visualizing datasets to uncover patterns and anomalies before modeling.\n\nBhanu applies `Pandas`, `NumPy`, and `Matplotlib` in Jupyter notebooks for EDA and data reporting.',
+          actions: [{ label: 'View EDA Project', sectionId: 'projects' }],
+        };
+      }
+      if (/sql|mysql|dbms/.test(ql)) {
+        return {
+          text: '**SQL** is the standard language for relational databases, and **MySQL** is a widely used RDBMS for structured storage, joins, and transactions. Bhanu uses MySQL across ERPNext backends and his **Student Management System** CRUD app.',
+          actions: [{ label: 'View Skills', sectionId: 'skills' }],
+        };
+      }
+      return {
+        text: 'Those core engineering concepts (**OOPS**, **MVC**, **DBMS**, **SDLC**, and **Agile**) guide how Bhanu structures maintainable Python code, normalized MySQL schemas, and sprint-based ERPNext deliveries.',
+        actions: [{ label: 'View Skills', sectionId: 'skills' }],
+      };
+    }
+
+    // 7. Specific Projects
+    if (/loan|prediction/.test(ql)) {
+      lastTopic = 'projects';
+      return {
+        text: '**Customer Loan Prediction Analysis (ML):**\n\n- Led a **3-member team for 4 months**, owning task delegation and technical troubleshooting.\n- Built a **Logistic Regression** model using `Python`, `Pandas`, and `NumPy` to support risk-aware loan approval decisions.',
+        actions: [{ label: 'Open Projects', sectionId: 'projects' }],
+      };
+    }
+
+    if (/student|crud/.test(ql)) {
+      lastTopic = 'projects';
+      return {
+        text: '**Student Management System:**\n\n- Built a full relational **CRUD** application using `Python` and `MySQL`.\n- Features normalized tables, primary/foreign key integrity, and validated SQL operations.',
+        actions: [{ label: 'Open Projects', sectionId: 'projects' }],
+      };
+    }
+
+    if (/crm|hrms/.test(ql)) {
+      lastTopic = 'projects';
+      return {
+        text: '**Enterprise CRM & HRMS Suite (ERPNext / Frappe):**\n\n- Customized **CRM** lead & opportunity pipelines.\n- Implemented **HRMS** modules (Employee, Leave, Attendance, Payroll) with automated Frappe approval workflows, JavaScript hooks, and MySQL reporting.',
+        actions: [{ label: 'View Projects', sectionId: 'projects' }],
+      };
+    }
+
+    if (/project|portfolio|built|case study/.test(ql)) {
+      lastTopic = 'projects';
+      return {
+        text: 'Bhanu has delivered 4 key projects:\n\n- **Enterprise CRM & HRMS System** (`ERPNext`, `Frappe`, `Python`, `MySQL`)\n- **Customer Loan Prediction Analysis** (`Logistic Regression`, 3-member Team Lead)\n- **Student Management System** (`Python`, `MySQL` CRUD)\n- **Exploratory Data Analysis (EDA) Suite** (`Pandas`, `NumPy`, `Matplotlib`)',
+        actions: [{ label: 'Jump to Projects', sectionId: 'projects' }],
+      };
+    }
+
+    // 8. Skills
+    if (/skill|stack|tech|language|framework|tool/.test(ql)) {
+      lastTopic = 'skills';
+      return {
+        text: 'Bhanu’s technical stack spans four core areas:\n\n- **Languages & Web:** `Python`, `JavaScript`, `Django`, `HTML5`, `CSS3`\n- **ERP Platform:** `ERPNext (CRM & HRMS)`, `Frappe Framework`\n- **Data & SQL:** `MySQL`, `SQL`, `Pandas`, `NumPy`, `Matplotlib`, `MS Excel`\n- **Practices:** `Git`, `GitHub`, `Jupyter`, `OOPS`, `MVC`, `DBMS`, `SDLC`, `Agile`',
+        actions: [{ label: 'View Skills Matrix', sectionId: 'skills' }],
+      };
+    }
+
+    // 9. Education & Certifications
+    if (/edu|college|btech|degree|cgpa|gpa|cert|bootcamp|school|ssc|inter/.test(ql)) {
+      lastTopic = 'education';
+      return {
+        text: '**Education & Certifications:**\n\n- **B.Tech CSE (Data Science):** St. Mary’s Engineering College, Hyderabad (`2021–2025`, CGPA `7.2`)\n- **Intermediate (MPC):** Geethanjali Junior College (`8.56 GPA`) & **SSC:** ZPHS Ahmadipur (`9.5 GPA`)\n- **Certifications:** LetsUpgrade Python Bootcamp, LetsUpgrade MySQL Bootcamp, HP Life Data Analytics',
+        actions: [{ label: 'View Credentials', sectionId: 'education' }],
+      };
+    }
+
+    // 10. Contact / Hire / Links
+    if (/contact|call|phone|number|whatsapp|email|hire|reach|linkedin|github|relocate|location|hyderabad|telugu|english/.test(ql)) {
+      lastTopic = 'contact';
+      return {
+        text: 'Bhanu is based in **Hyderabad, India** (fluent in **English & Telugu**) and you can reach him directly:\n\n- **Phone / WhatsApp:** `+91 9347651374`\n- **Email:** `shigullabhanu18@gmail.com`\n- **GitHub:** `github.com/bhanushigulla`',
+        actions: [
+          { label: 'Call Now', href: 'tel:+919347651374' },
+          { label: 'WhatsApp', href: 'https://wa.me/919347651374', external: true },
+          { label: 'Email', href: 'mailto:shigullabhanu18@gmail.com' },
+        ],
+      };
+    }
+
+    // 11. Conversational Greetings, Identity & Small Talk
+    if (/^(hi|hello|hey|hlo|namaste|good morning|good evening|good afternoon)\b/.test(ql)) {
+      return {
+        text: 'Hello! I am **Bhanu Shigulla’s AI Assistant**. You can ask me about his **full-time Junior Python Developer** work, **ERPNext CRM/HRMS** experience, projects, general Python/SQL/ML concepts, or how to contact him.',
+        actions: [
+          { label: 'Experience', sectionId: 'experience' },
+          { label: 'Projects', sectionId: 'projects' },
+        ],
+      };
+    }
+
+    if (/who (made|built|created) you|what are you|are you (real|ai|bot|human)|how are you/.test(ql)) {
+      return {
+        text: 'I am **Bhanu Shigulla’s personal portfolio AI Assistant**, built to help visitors, recruiters, and engineers explore Bhanu’s work, verify his technical background, and answer general software/data questions.',
+        actions: [{ label: 'About Bhanu', sectionId: 'about' }],
+      };
+    }
+
+    if (/thank|thanks|bye|goodbye|cool|nice|awesome|great/.test(ql)) {
+      return {
+        text: 'Glad I could help! If you would like to speak with Bhanu directly about a role or project, feel free to message him on **WhatsApp** or **Email** anytime.',
+        actions: [{ label: 'Contact Bhanu', sectionId: 'contact' }],
+      };
+    }
+
+    // 12. Intelligent Assistant Response for Unrelated / External Questions
+    return {
+      text: `I am **Bhanu Shigulla’s AI Assistant**. While I don’t have live external web access to look up "${q}", I can help you with:\n\n- **Bhanu’s Engineering Work:** Full-time Junior Python Developer role, ERPNext CRM & HRMS systems, and ML/SQL projects.\n- **Technical Concepts:** Python, Django, Frappe, MySQL, EDA, or quick calculations.\n- **Direct Outreach:** Connecting you directly with Bhanu via WhatsApp or Email.`,
+      actions: [
+        { label: 'Ask about Bhanu', sectionId: 'about' },
+        { label: 'Message on WhatsApp', href: 'https://wa.me/919347651374', external: true },
+      ],
+    };
+  }
+
+  function handleUserQuestion(query) {
+    const clean = query.trim();
+    if (!clean || isStreaming) return;
+    appendUserBubble(clean);
+    const reply = buildAiReply(clean);
+    streamBotReply(reply.text, reply.actions, false);
+  }
+
+  function resetConversation() {
+    if (!aiMessages) return;
+    stopSpeaking();
+    aiMessages.innerHTML = '';
+    lastTopic = null;
+    const welcome =
+      'Hello! I am **Bhanu Shigulla’s AI Assistant**.\n\nAsk me anything about his **full-time Junior Python Developer** role at Brilliant Technologies, **ERPNext (CRM & HRMS)** work, projects, general Python/Data topics, or contact details.';
+    streamBotReply(
+      welcome,
+      [
+        { label: 'Experience', sectionId: 'experience' },
+        { label: 'Projects', sectionId: 'projects' },
+        { label: 'Contact', sectionId: 'contact' },
+      ],
+      true
+    );
+  }
+
+  function toggleAiPanel(forceState) {
+    if (!aiBotPanel || !aiBotToggle) return;
+    const isHidden = aiBotPanel.hidden;
+    const open = typeof forceState === 'boolean' ? forceState : isHidden;
+    aiBotPanel.hidden = !open;
+    aiBotToggle.setAttribute('aria-expanded', String(open));
+
+    if (open) {
+      if (!aiInitialized) {
+        aiInitialized = true;
+        resetConversation();
+      }
+      setTimeout(() => aiInput?.focus(), 80);
+    } else {
+      stopSpeaking();
+    }
+  }
+
+  aiBotToggle?.addEventListener('click', () => toggleAiPanel());
+  aiCloseBtn?.addEventListener('click', () => toggleAiPanel(false));
+  aiClearBtn?.addEventListener('click', () => {
+    if (!isStreaming) resetConversation();
+  });
+
+  aiForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!aiInput || isStreaming) return;
+    const q = aiInput.value;
+    if (!q.trim()) return;
+    aiInput.value = '';
+    handleUserQuestion(q);
+  });
+
+  aiQuickChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (!isStreaming) {
+        handleUserQuestion(chip.dataset.q || chip.textContent || '');
+      }
+    });
+  });
+
+  // Voice Input via Web SpeechRecognition
+  const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognitionCtor && aiMicBtn) {
+    const recognition = new SpeechRecognitionCtor();
+    recognition.lang = 'en-IN';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    let listening = false;
+
+    aiMicBtn.addEventListener('click', () => {
+      if (isStreaming) return;
+      if (listening) {
+        recognition.stop();
+        return;
+      }
+      stopSpeaking();
+      try {
+        recognition.start();
+        listening = true;
+        aiMicBtn.classList.add('is-listening');
+        if (aiStatusText) aiStatusText.textContent = 'Listening...';
+      } catch {
+        listening = false;
+      }
+    });
+
+    recognition.onresult = (event) => {
+      const transcript = event.results?.[0]?.[0]?.transcript;
+      if (transcript) {
+        handleUserQuestion(transcript);
+      }
+    };
+
+    recognition.onend = () => {
+      listening = false;
+      aiMicBtn.classList.remove('is-listening');
+      if (aiStatusText && !isStreaming) {
+        aiStatusText.textContent = 'Online · Ask anything';
+      }
+    };
+
+    recognition.onerror = () => {
+      listening = false;
+      aiMicBtn.classList.remove('is-listening');
+      if (aiStatusText && !isStreaming) {
+        aiStatusText.textContent = 'Online · Ask anything';
+      }
+      showToast('Could not capture voice. Please allow microphone access.');
+    };
+  } else if (aiMicBtn) {
+    aiMicBtn.style.display = 'none';
+  }
 })();
